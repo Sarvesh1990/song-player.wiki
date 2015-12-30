@@ -1,0 +1,17 @@
+Welcome to the song-player wiki!
+
+The code allows the user to connect to a common computer and add and play songs by passing the youtube URL links.
+
+Things to be done to run the code : 
+
+1. Start mongo db server to store urls. The server should listen by default on 27017 port. If not change the settings.py file in song_config folder to desired port.
+
+2. Start the redis server to put the asynchronous queues. It should listen on 6379 port. If not change tasks.py file to desired IP and Port.
+
+3. Run "celery -A tasks worker --loglevel=info" inside the main folder which will put the api to add url links to mongo db in a queue so that response can be sent asynchronously to user without waiting for the response of the api.
+
+4. Run "python -m manage runserver" inside main folder to run the Django server. This server gives a post api to enter the song url in mongo db.
+
+5. Run "python socket-server.py" inside main folder to open a socket connection for incoming messages. This opens a multi-threaded connection and runs and infinite while loop to make each connection persistent.
+
+6. Run "python socket-client.py" for the client to connect to the server. This will prompt you to enter the url of the song to be played which when received by the server will be added to the database asynchronously using an api call.
