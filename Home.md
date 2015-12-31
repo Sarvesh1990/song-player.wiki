@@ -4,14 +4,16 @@ The code allows the user to connect to a common computer and add and play songs 
 
 Things to be done to run the code : 
 
-1. Start mongo db server to store urls. The server should listen by default on 27017 port. If not change the settings.py file in song_config folder to desired port.
+1. Run "pip install -r requirements.txt" to install Django and Celery related libs.
 
-2. Start the redis server to put the asynchronous queues. It should listen on 6379 port. If not change tasks.py file to desired IP and Port.
+2. Start mongo db server to store urls. The server should listen by default on 27017 port. If not change the settings.py file in song_config folder to desired port.
 
-3. Run "celery -A tasks worker --loglevel=info" inside the main folder which will put the api to add url links to mongo db in a queue so that response can be sent asynchronously to user without waiting for the response of the api.
+3. Start the redis server to put the asynchronous queues. It should listen on 6379 port. If not change tasks.py file to desired IP and Port.
 
-4. Run "python -m manage runserver" inside main folder to run the Django server. This server gives a post api to enter the song url in mongo db.
+4. Run "celery -A tasks worker --loglevel=info" inside the main folder which will put the api to add url links to mongo db in a queue so that response can be sent asynchronously to user without waiting for the response of the api.
 
-5. Run "python socket-server.py" inside main folder to open a socket connection for incoming messages. This opens a multi-threaded connection to accept simultaneous connections. I am closing the connection with the client as soon as I get the songs link to be played. I pass the link to the asynchronous celery function and close the connection.
+5. Run "python -m manage runserver" inside main folder to run the Django server. This server gives a post api to enter the song url in mongo db.
 
-6. Run "python socket-client.py" for the client to connect to the server. This will prompt you to enter the url of the song to be played which when received by the server will be added to the database asynchronously using an api call.
+6. Run "python socket-server.py" inside main folder to open a socket connection for incoming messages. This opens a multi-threaded connection to accept simultaneous connections. I am closing the connection with the client as soon as I get the songs link to be played. I pass the link to the asynchronous celery function and close the connection.
+
+7. Run "python socket-client.py" for the client to connect to the server. This will prompt you to enter the url of the song to be played which when received by the server will be added to the database asynchronously using an api call.
