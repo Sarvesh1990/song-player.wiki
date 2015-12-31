@@ -16,4 +16,8 @@ Things to be done to run the code :
 
 6. Run "python socket-server.py" inside main folder to open a socket connection for incoming messages. This opens a multi-threaded connection to accept simultaneous connections. I am closing the connection with the client as soon as I get the songs link to be played. I pass the link to the asynchronous celery function and close the connection.
 
-7. Run "python socket-client.py" for the client to connect to the server. This will prompt you to enter the url of the song to be played which when received by the server will be added to the database asynchronously using an api call.
+7. Run "python socket-client.py" for the client to connect to the server. This will prompt you to enter the video id of the song to be played which when received by the server will be added to the database asynchronously using an api call. Also the song is added to the youtube playlist. 
+
+8. Change "client_secret.json" file to include you google developers account client id and client secret to be used for accessing YouTube's API to add the song in the playlist.
+
+9. Add the PlaylistId in the last line of youtube_player.py file.
