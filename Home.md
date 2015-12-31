@@ -1,6 +1,6 @@
 Welcome to the song-player wiki!
 
-The code allows the user to connect to a common computer and add and play songs by passing the youtube URL links.
+The code allows users to connect to a common computer over same wifi (computer has a socket server running on it) and add songs to a pre-decided playlist by passing the youtube video ids. It also stores the video links and creation time in a mongo db for further analysis.
 
 Things to be done to run the code : 
 
